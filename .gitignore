@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Playwright test output
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo

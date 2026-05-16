@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blockchain & Crypto Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── WELCOME SCREEN ── -->
+  <div id="screen-welcome" class="screen active">
+    <div class="welcome-card">
+      <div class="logo">⛓️</div>
+      <h1>Blockchain &amp;<br>Crypto Quiz</h1>
+      <p class="subtitle">Test your knowledge across 88 expert-level questions on blockchain, cryptography, DeFi &amp; more.</p>
+      <button class="btn btn-primary" id="btn-start">Start Quiz</button>
+      <button class="btn btn-secondary" id="btn-history">View History</button>
+    </div>
+  </div>
+
+  <!-- ── QUIZ SCREEN ── -->
+  <div id="screen-quiz" class="screen">
+    <header class="quiz-header">
+      <button class="btn-icon" id="btn-quit" title="Quit quiz">✕</button>
+      <div class="progress-info">
+        <span id="q-counter">1 / 88</span>
+      </div>
+      <div class="score-badge">
+        <span id="live-score">0</span>
+        <span class="score-label">pts</span>
+      </div>
+    </header>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <main class="quiz-body">
+      <div class="question-card">
+        <p class="question-text" id="question-text"></p>
+      </div>
+
+      <div class="options-grid" id="options-grid">
+        <!-- answer buttons injected by JS -->
+      </div>
+
+      <div class="explanation-card hidden" id="explanation-card">
+        <div class="explanation-icon" id="explanation-icon"></div>
+        <p class="explanation-text" id="explanation-text"></p>
+      </div>
+
+      <button class="btn btn-primary btn-next hidden" id="btn-next">Next →</button>
+    </main>
+  </div>
+
+  <!-- ── RESULTS SCREEN ── -->
+  <div id="screen-results" class="screen">
+    <div class="results-card">
+      <div class="result-emoji" id="result-emoji"></div>
+      <h2 id="result-title"></h2>
+      <div class="score-circle" id="score-circle">
+        <span class="score-big" id="score-big"></span>
+        <span class="score-sub" id="score-fraction"></span>
+      </div>
+      <div class="result-stats">
+        <div class="stat-item correct-stat">
+          <span class="stat-num" id="stat-correct"></span>
+          <span class="stat-lbl">Correct</span>
+        </div>
+        <div class="stat-item wrong-stat">
+          <span class="stat-num" id="stat-wrong"></span>
+          <span class="stat-lbl">Wrong</span>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="btn-play-again">Play Again</button>
+      <button class="btn btn-secondary" id="btn-see-history">View History</button>
+    </div>
+  </div>
+
+  <!-- ── HISTORY SCREEN ── -->
+  <div id="screen-history" class="screen">
+    <div class="history-container">
+      <div class="history-header">
+        <button class="btn-icon" id="btn-back-home" title="Back">←</button>
+        <h2>Quiz History</h2>
+        <button class="btn-icon danger" id="btn-clear-history" title="Clear history">🗑</button>
+      </div>
+
+      <div id="history-summary" class="history-summary hidden">
+        <!-- filled by JS -->
+      </div>
+
+      <div id="history-list">
+        <!-- entries filled by JS -->
+      </div>
+
+      <div id="history-empty" class="history-empty hidden">
+        <p>No quiz attempts yet.<br>Complete a quiz to see your history!</p>
+        <button class="btn btn-primary" id="btn-start-from-history">Start Quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CONFIRM MODAL ── -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal-box">
+      <p id="modal-message"></p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="modal-cancel">Cancel</button>
+        <button class="btn btn-danger"    id="modal-confirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
