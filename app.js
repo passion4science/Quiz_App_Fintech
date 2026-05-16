@@ -139,17 +139,22 @@ function renderQuestion() {
   // Question text
   $('question-text').textContent = q.question;
 
+  // Shuffle answer positions for this render
+  const order = shuffle([0, 1, 2, 3]);
+  const shuffledCorrect = order.indexOf(q.correctIndex);
+
   // Options
   const grid = $('options-grid');
   grid.innerHTML = '';
   const labels = ['A', 'B', 'C', 'D'];
 
-  q.options.forEach((opt, idx) => {
+  order.forEach((origIdx, displayIdx) => {
+    const opt = q.options[origIdx];
     const btn = document.createElement('button');
     btn.className = 'option-btn';
-    btn.dataset.idx = idx;
-    btn.innerHTML = `<span class="option-badge">${labels[idx]}</span>${escapeHtml(opt)}`;
-    btn.addEventListener('click', () => handleAnswer(idx));
+    btn.dataset.idx = displayIdx;
+    btn.innerHTML = `<span class="option-badge">${labels[displayIdx]}</span>${escapeHtml(opt)}`;
+    btn.addEventListener('click', () => handleAnswer(displayIdx, shuffledCorrect));
     grid.appendChild(btn);
   });
 
@@ -160,12 +165,11 @@ function renderQuestion() {
 }
 
 // ── Handle answer selection ─────────────────────────────────────────
-function handleAnswer(selectedIdx) {
+function handleAnswer(selectedIdx, correct) {
   if (answered) return;
   answered = true;
 
   const q = questions[current];
-  const correct = q.correctIndex;
   const isRight = selectedIdx === correct;
 
   if (isRight) score++;

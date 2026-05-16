@@ -16,14 +16,23 @@ test.beforeEach(async ({ page }) => {
 // ─────────────────────────────────────────────────────────────────────
 
 /**
- * Returns the correctIndex for whatever question is currently displayed,
- * by matching the on-screen question text against the global QUIZ_DATA.
+ * Returns the displayed button index of the correct answer.
+ * Matches the correct answer *text* from QUIZ_DATA against the rendered buttons,
+ * so it works correctly even when answer positions are shuffled.
  */
 async function getCorrectIndex(page) {
   return page.evaluate(() => {
-    const text = document.getElementById('question-text').textContent.trim();
-    const q = QUIZ_DATA.find(q => q.question.trim() === text);
-    return q ? q.correctIndex : null;
+    const questionText = document.getElementById('question-text').textContent.trim();
+    const q = QUIZ_DATA.find(q => q.question.trim() === questionText);
+    if (!q) return null;
+    const correctText = q.options[q.correctIndex].trim();
+    const buttons = document.querySelectorAll('.option-btn');
+    for (let i = 0; i < buttons.length; i++) {
+      // Strip the leading badge label (A / B / C / D) from the button text
+      const btnText = buttons[i].textContent.replace(/^[A-D]/, '').trim();
+      if (btnText === correctText) return i;
+    }
+    return null;
   });
 }
 
